@@ -26,7 +26,7 @@ print("\nHuber-White Results:")
 print(results_huber_white)
 
 # Fit the RIF regression for the 50th percentile (median) with bootstrapped standard errors
-median_rifreg_bootstrap, bootstrap_se = fit_rif_regression(y, x, tau, error_type='bootstrap', n_bootstraps=1000)
+median_rifreg_bootstrap, bootstrap_se = fit_rif_regression(y, x, tau, error_type='bootstrap', n_bootstraps=1000, random_state=1729)
 
 # Add t-statistics for the Bootstrap SE
 t_stats_bootstrap = median_rifreg_bootstrap.params / bootstrap_se
@@ -51,17 +51,17 @@ for tau in deciles:
     print(f"\nFitting RIF regression for the {int(tau * 100)}th percentile")
 
     # Fit the RIF regression for bootstrapped standard errors
-    rifreg_bootstrap, bootstrap_se = fit_rif_regression(y, x, tau, error_type='bootstrap', n_bootstraps=1000)
+    rifreg_bootstrap, bootstrap_se = fit_rif_regression(y, x, tau, error_type='bootstrap', n_bootstraps=1000, random_state=1729)
     coefficients_bootstrap = rifreg_bootstrap.params
     t_stats_bootstrap = coefficients_bootstrap / bootstrap_se
 
     # Store results for bootstrapped SE in the results list
-    for i, coef in enumerate(coefficients_bootstrap):
+    for i, (name, coef) in enumerate(coefficients_bootstrap.items()):
         results_list.append({
             'Quantile': f'{int(tau * 100)}th percentile',
-            'Coefficient': coef,
+            "Variable": name, "Coefficient": coef,
             'Bootstrap SE': bootstrap_se[i],
-            't-stat': t_stats_bootstrap[i]
+            't-stat': t_stats_bootstrap.iloc[i]
         })
 
 # Convert the list of results to a DataFrame using pd.concat
