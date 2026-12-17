@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# IDE
+.idea/
+.vscode/
+
+# Virtual environments
+.venv/
+venv/
+
+# Stata temporary files
+*.log
+*.smcl
+
+# Local reference paper
+2009 - Firpo et al .pdf
